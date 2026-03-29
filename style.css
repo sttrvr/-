@@ -1,0 +1,534 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --medical-white: #FDFDFD;
+    --medical-dark: #020617;
+    --medical-gray: #64748B;
+    --medical-accent: #3B82F6;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--medical-white);
+    color: var(--medical-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid #f9fafb;
+}
+
+.shapka-vnutri {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .shapka-vnutri {
+        padding: 0 64px;
+    }
+}
+
+.logotip {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--medical-dark);
+    text-decoration: none;
+}
+
+.logotip span {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--medical-gray);
+}
+
+nav {
+    display: none;
+    gap: 48px;
+}
+
+@media (min-width: 1024px) {
+    nav {
+        display: flex;
+    }
+}
+
+nav a {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--medical-gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--medical-dark);
+}
+
+.shapka-sprava {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.telefon-shapka {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--medical-dark);
+    text-decoration: none;
+}
+
+@media (min-width: 640px) {
+    .telefon-shapka {
+        display: block;
+    }
+}
+
+.knopka-premium {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: none;
+}
+
+.knopka-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.knopka-premium:hover::before {
+    left: 100%;
+}
+
+.knopka-temnaya {
+    background: var(--medical-dark);
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.knopka-bolshaya {
+    background: var(--medical-dark);
+    color: #fff;
+    padding: 24px 48px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+.knopka-bolshaya .strelka {
+    transition: transform 0.3s;
+}
+
+.knopka-bolshaya:hover .strelka {
+    transform: translateX(8px);
+}
+
+main {
+    padding-top: 96px;
+}
+
+.geroy {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    min-height: calc(100vh - 96px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .geroy {
+        padding: 48px 64px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .geroy {
+        grid-template-columns: 7fr 5fr;
+    }
+}
+
+.geroy-levo {
+    position: relative;
+    z-index: 10;
+}
+
+.nadpis-sverhu {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.liniya-nadpisi {
+    height: 1px;
+    width: 48px;
+    background: var(--medical-accent);
+}
+
+.tekst-nadpisi {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    color: var(--medical-accent);
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(60px, 8vw, 110px);
+    line-height: 0.9;
+    color: var(--medical-dark);
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+h1 .kursiv {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--medical-gray);
+}
+
+.setka-opisaniya {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+    .setka-opisaniya {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.opisanie-geroya {
+    font-size: 14px;
+    color: var(--medical-gray);
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+@media (min-width: 768px) {
+    .opisanie-geroya {
+        font-size: 16px;
+    }
+}
+
+.znachki {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.znachok {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ikonka-znachka {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ikonka-znachka svg {
+    color: var(--medical-accent);
+}
+
+.tekst-znachka {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.geroy-knopki {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+@media (min-width: 640px) {
+    .geroy-knopki {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.ryad-vrachey {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatarki-vrachey {
+    display: flex;
+}
+
+.avatarki-vrachey img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    margin-left: -16px;
+    object-fit: cover;
+}
+
+.avatarki-vrachey img:first-child {
+    margin-left: 0;
+}
+
+.zvezdochki {
+    display: flex;
+    gap: 4px;
+    color: #f59e0b;
+    margin-bottom: 2px;
+}
+
+.zvezdochki svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+}
+
+.tekst-pacienty {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--medical-dark);
+}
+
+.geroy-pravo {
+    position: relative;
+}
+
+.oval-maska {
+    border-radius: 160px 160px 0 0;
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #f9fafb;
+}
+
+.oval-maska img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    transition: filter 1s;
+}
+
+.oval-maska img:hover {
+    filter: grayscale(0);
+}
+
+.steklo-kartochka {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.vsplyvayushaya-kartochka {
+    position: absolute;
+    bottom: -32px;
+    right: -32px;
+    padding: 32px;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    max-width: 240px;
+    animation: plavanie 6s ease-in-out infinite;
+}
+
+@keyframes plavanie {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.ikonka-kartochki {
+    width: 48px;
+    height: 48px;
+    background: var(--medical-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.ikonka-kartochki svg {
+    color: #fff;
+}
+
+.vsplyvayushaya-kartochka h4 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.vsplyvayushaya-kartochka p {
+    font-size: 11px;
+    color: var(--medical-gray);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+}
+
+.knopka-kartochki {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--medical-dark);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.knopka-kartochki .strelka {
+    transition: transform 0.3s;
+}
+
+.knopka-kartochki:hover .strelka {
+    transform: translateX(4px);
+}
+
+.pyatno-verhsprava {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 33vw;
+    height: 100vh;
+    background: linear-gradient(to left, rgba(219, 234, 254, 0.2), transparent);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.pyatno-nizniz {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 50vh;
+    background: linear-gradient(to top, #fff, transparent);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.pyatno-sprava {
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 256px;
+    height: 256px;
+    background: rgba(219, 234, 254, 0.3);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+}
+
+.pyatno-sleva {
+    position: absolute;
+    top: 50%;
+    left: -80px;
+    width: 160px;
+    height: 160px;
+    background: rgba(239, 246, 255, 0.5);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+
+.fade-sleva {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: fadeSleva 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-masshtab {
+    opacity: 0;
+    transform: scale(0.95);
+    animation: fadeMasshtab 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeSleva {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeMasshtab {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
